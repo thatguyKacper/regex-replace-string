@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Replacing string</title>
+  </head>
+
+  <body>
+    <div id="output">Some text to replace</div>
+    Search for:
+    <input id="sText" type="text" />
+    <br />
+    Replace with:
+    <input id="rText" type="text" />
+    <br />
+    <button>Replace</button>
+    <script>
+      const output = document.getElementById('output')
+      const findValue = document.getElementById('sText')
+      const replaceValue = document.getElementById('rText')
+      document.querySelector('button').addEventListener('click', lookUp)
+
+      function lookUp() {
+        const text = output.textContent
+        const replaceText = replaceValue.value
+        const regex = new RegExp(findValue.value, 'gi')
+        if (text.match(regex)) {
+          let newValue = text.replace(regex, replaceText)
+          output.textContent = newValue
+        }
+      }
+    </script>
+  </body>
+</html>
